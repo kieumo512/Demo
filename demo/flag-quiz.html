@@ -1,32 +1,95 @@
 <!DOCTYPE html>
-<html lang="vi"><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WorldExplorer - Đố vui đoán cờ</title>
-    <link rel="stylesheet" href="css/styleSTART.css">
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đố vui đoán cờ - WorldExplorer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/flag-quiz.css" rel="stylesheet">
 </head>
-<body>
-    <header class="site-header">
-        <a class="brand" href="#">
-            <span class="brand-icon">◎</span>
-            <span>WorldExplorer</span>
-        </a>
-
-        <nav class="main-nav" aria-label="Điều hướng chính">
-            <a href="#">Trang chủ</a>
-            <a href="#">Quốc gia</a>
-            <a href="#">Wishlist</a>
-            <a class="active" href="#">Đố vui</a>
-            <a href="#">Xếp hạng</a>
+<body class="d-flex flex-column min-vh-100">
+    <header id="home">
+        <nav class="navbar navbar-expand fw-bold">
+            <div class="container">
+                <img src="assets/images/logo.png" height="30" alt="logo">
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item"><a class="nav-link active" href="index.html">Trang chủ</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="countries.html">Quốc gia</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="wishlist.html">Wishlist</a></li>
+                        <li class="nav-item"><a class="nav-link active text-decoration-underline link-offset-3 text-primary" href="flag-quiz.html">Đố vui</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="leaderboard.html">Xếp hạng</a></li>
+                    </ul>
+                    <div class="d-flex gap-2">
+                        <a href="login.html" class="btn btn-outline-secondary border-secondary-subtle text-dark bg-white fw-bold px-4 py-2 rounded-3">Đăng nhập</a>
+                        <a href="register.html" class="btn btn-primary fw-bold px-4 py-2 rounded-3">Đăng ký</a>
+                    </div>
+                </div>
+            </div>
         </nav>
-
-        <div class="account-actions">
-            <a class="login-link" href="#">Đăng nhập</a>
-            <a class="register-link" href="#">Đăng ký</a>
-            <button class="theme-button" type="button" aria-label="Đổi giao diện">✥</button>
-        </div>
     </header>
 
-    <main class="main-content">
-        <section class="quiz-card" aria-labelledby="quiz-title">
-            <h1 id="quiz-title">Đố vui đoán cờ</h1>
+    <main class="flex-grow-1 py-5">
+        <section id="start-screen" class="box">
+            <h1 class="h4 fw-bold">Đố vui đoán cờ</h1>
+            <p class="text-secondary">Nhìn cờ, chọn đúng tên nước.</p>
+            <p class="fw-bold">Phạm vi chơi</p>
+            <div id="scopes" class="d-flex flex-wrap gap-2 mb-3">
+                <button class="chip active" data-scope="all">Toàn thế giới</button>
+                <button class="chip" data-scope="asia">Châu Á</button>
+                <button class="chip" data-scope="europe">Châu Âu</button>
+                <button class="chip" data-scope="africa">Châu Phi</button>
+                <button class="chip" data-scope="america">Châu Mỹ</button>
+                <button class="chip" data-scope="oceania">Châu Đại Dương</button>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+                <span>Số câu: 10</span>
+                <span>Điểm cao nhất: <b id="best">0</b></span>
+            </div>
+            <button id="start" class="btn-main w-100">Bắt đầu chơi</button>
+            <p class="text-center small mt-3 mb-0"><a href="login.html">Đăng nhập</a> để điểm của bạn lên bảng xếp hạng.</p>
+        </section>
+
+        <section id="play-screen" class="play" hidden>
+            <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+                <span id="number"></span>
+                <div class="progress flex-grow-1" style="height:6px"><div id="bar" class="progress-bar"></div></div>
+                <span>Điểm: <b id="score">0</b></span>
+            </div>
+            <div class="box text-center">
+                <img id="flag" class="flag" alt="Lá cờ cần đoán">
+                <h2 class="h5 fw-bold my-3">Đây là cờ của nước nào?</h2>
+                <div id="answers" class="answers"></div>
+            </div>
+            <div class="d-flex justify-content-center gap-2 mt-3">
+                <button id="next" class="btn-main">Câu tiếp theo</button>
+                <button id="quit" class="btn-line">Thoát</button>
+            </div>
+        </section>
+
+        <section id="result-screen" class="box text-center" hidden>
+            <h2 class="fw-bold">Kết quả của bạn</h2>
+            <div id="final" class="display-5 fw-bold my-3"></div>
+            <div class="row g-2">
+                <div class="col-4"><div class="stat">Số câu đúng<br><b id="right"></b></div></div>
+                <div class="col-4"><div class="stat">Số câu sai<br><b id="wrong"></b></div></div>
+                <div class="col-4"><div class="stat">Điểm cao nhất<br><b id="result-best"></b></div></div>
+            </div>
+            <p class="stat my-3">Đăng nhập để điểm của bạn được ghi nhận. <a href="login.html">Đăng nhập</a></p>
+            <button id="again" class="btn-main">Chơi lại</button>
+            <a href="leaderboard.html" class="btn-line">Xem xếp hạng</a>
+        </section>
+    </main>
+
+    <footer class="mt-auto py-4 text-white">
+        <div class="container d-flex flex-wrap justify-content-between gap-3">
+            <div><h5>WorldExplorer</h5>Tra cứu quốc gia, lưu điểm đến mơ ước, thử tài đoán cờ.</div>
+            <div><h5>Khám phá</h5>Trang chủ<br>Danh sách quốc gia<br>Wishlist<br>Đố vui đoán cờ<br>Bảng xếp hạng</div>
+            <div><h5>Dữ liệu</h5>Nguồn: REST Countries API<br>Dân số và tiền tệ có thể thay đổi theo năm.</div>
+            <div><h5>Liên hệ</h5><span class="text-danger">Góp ý / báo lỗi dữ liệu</span><br>contact@worldexplorer.vn<br>Nhóm thực hiện: 18</div>
+        </div>
+    </footer>
+
+    <script src="js/flag-quiz.js"></script>
+</body>
+</html>
