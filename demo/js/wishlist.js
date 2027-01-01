@@ -47,13 +47,13 @@ function createCard(country) {
 }
 
 async function render() {
-  const list = await getWishlist();
-  const isEmpty = list.length === 0;
+  const list = await getWishlist(); //LẤY DANH SÁCH ĐÃ LƯU
+  const isEmpty = list.length === 0; //KHÔNG CÓ NƯỚC NÀO
   countEl.textContent = `${list.length} quốc gia đã lưu`;
-  countEl.hidden = isEmpty;
-  emptyEl.hidden = !isEmpty;
-  bannerEl.hidden = isEmpty || loggedIn;
-  listEl.replaceChildren(...list.map(createCard));
+  countEl.hidden = isEmpty; //TRỐNG THÌ ẨN DÒNG ĐẾM
+  emptyEl.hidden = !isEmpty; //TRỐNG THÌ HIỆN PHẦN TRÁI TIM
+  bannerEl.hidden = isEmpty || loggedIn; // TRỐNG HOẶC ĐÃ ĐĂNG NHẬP THÌ ẨN BANNER
+  listEl.replaceChildren(...list.map(createCard)); //MỖI NƯỚC TẠO MỘT THẺ
 }
 
 document.querySelector("#sample").addEventListener("click", async () => {
